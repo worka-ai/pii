@@ -1,17 +1,32 @@
+//! Context-aware score boosting for ambiguous detections.
+//!
+//! Context enhancers look at nearby tokens to increase confidence for matches
+//! that are ambiguous on their own (e.g., "May" as a name vs a month). The
+//! `LemmaContextEnhancer` uses lemma forms when available and falls back to
+//! surface tokens when lemma data is missing.
+//!
+//! Context is optional. You can omit enhancers entirely for strict pattern-
+//! only detection, or add your own enhancer to implement domain-specific
+//! heuristics.
+
 use crate::profile::ContextTerms;
 use crate::types::{Detection, DetectionExplanation, EntityType, NlpArtifacts};
 use std::collections::{HashMap, HashSet};
 
+/// Enhances detections by inspecting nearby tokens.
 pub trait ContextEnhancer: Send + Sync {
+    /// Applies in-place score adjustments to detections.
     fn enhance(&self, detections: &mut [Detection], text: &str, artifacts: &NlpArtifacts);
 }
 
+/// Lemma-aware context enhancer with surface-form fallback.
 #[derive(Clone, Debug)]
 pub struct LemmaContextEnhancer {
     context: HashMap<EntityType, ContextTerms>,
 }
 
 impl LemmaContextEnhancer {
+    /// Creates a new enhancer with entity-specific context terms.
     pub fn new(context: HashMap<EntityType, ContextTerms>) -> Self {
         Self { context }
     }
@@ -41,6 +56,7 @@ impl ContextEnhancer for LemmaContextEnhancer {
     }
 }
 
+/// Finds matching context terms within a token window.
 fn find_context_terms(
     artifacts: &NlpArtifacts,
     start: usize,

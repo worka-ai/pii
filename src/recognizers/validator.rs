@@ -1,8 +1,16 @@
+//! Regex + validator-based recognizers for structured identifiers.
+//!
+//! Validator recognizers are appropriate when a regex match is necessary
+//! but not sufficient (e.g., credit card numbers, routing numbers, IBAN).
+//! The validator predicate confirms correctness and ensures deterministic
+//! acceptance rules across environments.
+
 use crate::recognizers::Recognizer;
 use crate::types::{Detection, DetectionExplanation, EntityType, NlpArtifacts};
 use regex::Regex;
 use std::sync::Arc;
 
+/// Regex-based recognizer that validates matches with a custom predicate.
 #[derive(Clone)]
 pub struct ValidatorRecognizer {
     name: String,
@@ -14,6 +22,7 @@ pub struct ValidatorRecognizer {
 }
 
 impl ValidatorRecognizer {
+    /// Creates a validator-backed recognizer.
     pub fn new(
         name: impl Into<String>,
         entity: EntityType,
@@ -67,6 +76,7 @@ impl Recognizer for ValidatorRecognizer {
     }
 }
 
+/// Validates using the Luhn checksum algorithm.
 pub fn luhn_check(value: &str) -> bool {
     let digits: Vec<u32> = strip_digits(value);
     if digits.len() < 12 {
@@ -88,6 +98,7 @@ pub fn luhn_check(value: &str) -> bool {
     sum % 10 == 0
 }
 
+/// Validates IBAN strings using modulo-97.
 pub fn iban_check(value: &str) -> bool {
     let mut cleaned = String::new();
     for ch in value.chars() {
@@ -117,6 +128,7 @@ pub fn iban_check(value: &str) -> bool {
     remainder == 1
 }
 
+/// Validates US routing numbers using weighted checksum.
 pub fn routing_check(value: &str) -> bool {
     let digits = strip_digits(value);
     if digits.len() != 9 {
@@ -131,6 +143,7 @@ pub fn routing_check(value: &str) -> bool {
     sum % 10 == 0
 }
 
+/// Validates SSN structure (area/group/serial rules).
 pub fn ssn_check(value: &str) -> bool {
     let digits = strip_digits(value);
     if digits.len() != 9 {
@@ -148,6 +161,7 @@ pub fn ssn_check(value: &str) -> bool {
     true
 }
 
+/// Validates ITIN structure (9xx-xx-xxxx with allowed middle range).
 pub fn itin_check(value: &str) -> bool {
     let digits = strip_digits(value);
     if digits.len() != 9 {
@@ -160,6 +174,7 @@ pub fn itin_check(value: &str) -> bool {
     matches!(middle, 70..=88 | 90..=92 | 94..=99)
 }
 
+/// Validates a basic EIN/tax ID shape.
 pub fn tax_id_check(value: &str) -> bool {
     let digits = strip_digits(value);
     if digits.len() != 9 {
@@ -169,6 +184,7 @@ pub fn tax_id_check(value: &str) -> bool {
     prefix != 0
 }
 
+/// Validates IMEI using Luhn.
 pub fn imei_check(value: &str) -> bool {
     let digits = strip_digits(value);
     if digits.len() != 15 {
@@ -177,6 +193,7 @@ pub fn imei_check(value: &str) -> bool {
     luhn_check(value)
 }
 
+/// Strips non-digits and returns numeric digits.
 fn strip_digits(value: &str) -> Vec<u32> {
     value
         .chars()

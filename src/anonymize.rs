@@ -1,3 +1,19 @@
+//! Anonymization operators and helpers.
+//!
+//! This module turns detections into transformed output text. It does not
+//! attempt to detect PII on its own; it only applies operators to spans
+//! produced by the analyzer. Operators are deterministic and preserve
+//! stable byte offsets by applying replacements from the end of the string
+//! back to the beginning.
+//!
+//! Use this module when you need:
+//! - full redaction of detected spans
+//! - masking with suffix preservation (e.g., last 4 digits)
+//! - replacement with domain-specific placeholders
+//! - hashing with a caller-provided salt for auditability
+//!
+//! You can configure per-entity behavior through `AnonymizeConfig`.
+
 use crate::error::{PiiError, PiiResult};
 use crate::types::{AnonymizeResult, AnonymizedItem, Detection};
 use serde::{Deserialize, Serialize};
@@ -5,16 +21,24 @@ use sha2::{Digest, Sha256};
 use std::collections::HashMap;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
+/// Redaction operator applied to detected spans.
 pub enum Operator {
+    /// Replace the span with a fixed token.
     Redact,
+    /// Mask the span, keeping a suffix of length `from_end`.
     Mask { ch: char, from_end: usize },
+    /// Replace the span with a caller-provided string.
     Replace { with: String },
+    /// Hash the span with SHA-256 and a caller-provided salt.
     HashSha256 { salt: String },
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
+/// Per-entity anonymization configuration.
 pub struct AnonymizeConfig {
+    /// Operator used when no per-entity override is present.
     pub default: Operator,
+    /// Per-entity overrides keyed by `EntityType::as_str()`.
     pub per_entity: HashMap<String, Operator>,
 }
 
@@ -27,9 +51,11 @@ impl Default for AnonymizeConfig {
     }
 }
 
+/// Applies anonymization operators to detected spans.
 pub struct Anonymizer;
 
 impl Anonymizer {
+    /// Applies anonymization operators to the detected spans.
     pub fn anonymize(
         text: &str,
         detections: &[Detection],
@@ -74,6 +100,7 @@ fn apply_operator(op: &Operator, span: &str) -> String {
     }
 }
 
+/// Masks a string leaving the last `from_end` characters unmasked.
 fn mask(value: &str, ch: char, from_end: usize) -> String {
     let chars: Vec<char> = value.chars().collect();
     if chars.is_empty() {
@@ -89,6 +116,7 @@ fn mask(value: &str, ch: char, from_end: usize) -> String {
     result
 }
 
+/// Hashes a string with SHA-256 using the provided salt.
 fn hash(value: &str, salt: &str) -> String {
     let mut hasher = Sha256::new();
     hasher.update(salt.as_bytes());

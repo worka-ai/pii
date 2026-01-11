@@ -1,20 +1,36 @@
+//! NLP engine traits and a simple reference implementation.
+//!
+//! The NLP engine is responsible for turning input text into `NlpArtifacts`.
+//! Recognizers and enhancers only consume artifacts; they do not tokenize on
+//! their own. This design ensures consistent offsets and enables capability-
+//! aware behavior across environments.
+//!
+//! The provided `SimpleNlpEngine` is intentionally lightweight and language-
+//! agnostic. It supports token offsets and optional sentence splitting but
+//! does not produce lemmas, POS tags, or NER. For higher-fidelity pipelines,
+//! implement `NlpEngine` and emit those artifacts yourself.
+
 use crate::capabilities::Capabilities;
 use crate::error::PiiResult;
 use crate::types::{Language, NlpArtifacts, Token};
 
+/// Produces NLP artifacts for downstream recognizers.
 pub trait NlpEngine: Send + Sync {
+    /// Analyzes text and returns artifacts with capability flags.
     fn analyze(&self, text: &str, language: &Language) -> PiiResult<NlpArtifacts>;
 }
 
 #[cfg(feature = "candle-ner")]
 pub mod candle;
 
+/// Minimal tokenizer and sentence splitter for any language tag.
 #[derive(Clone, Debug)]
 pub struct SimpleNlpEngine {
     enable_sentences: bool,
 }
 
 impl SimpleNlpEngine {
+    /// Creates the simple engine, optionally enabling sentence splitting.
     pub fn new(enable_sentences: bool) -> Self {
         Self { enable_sentences }
     }
@@ -48,6 +64,7 @@ impl NlpEngine for SimpleNlpEngine {
     }
 }
 
+/// Tokenizes on alphanumeric/underscore/hyphen boundaries.
 fn tokenize(text: &str) -> Vec<Token> {
     let mut tokens = Vec::new();
     let mut current_start: Option<usize> = None;
@@ -84,6 +101,7 @@ fn tokenize(text: &str) -> Vec<Token> {
     tokens
 }
 
+/// Splits sentences on `.`, `!`, or `?` punctuation.
 fn split_sentences(text: &str) -> Vec<(usize, usize)> {
     let mut sentences = Vec::new();
     let mut start = 0;

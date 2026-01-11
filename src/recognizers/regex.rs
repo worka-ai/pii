@@ -1,7 +1,14 @@
+//! Regex-based recognizer implementation.
+//!
+//! Regex recognizers are best for well-structured patterns like emails,
+//! URLs, or hostnames. They emit detections with a fixed score and a
+//! human-readable pattern name for audit logs.
+
 use crate::recognizers::Recognizer;
 use crate::types::{Detection, DetectionExplanation, EntityType, NlpArtifacts};
 use regex::Regex;
 
+/// Emits detections from a regex pattern.
 #[derive(Clone, Debug)]
 pub struct RegexRecognizer {
     name: String,
@@ -12,6 +19,7 @@ pub struct RegexRecognizer {
 }
 
 impl RegexRecognizer {
+    /// Creates a new regex recognizer.
     pub fn new(
         name: impl Into<String>,
         entity: EntityType,

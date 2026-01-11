@@ -1,6 +1,13 @@
+//! NER-backed recognizer that converts model spans into detections.
+//!
+//! This recognizer consumes `NlpArtifacts.ner` and emits detections with
+//! model-provided scores. It respects capability flags, returning no
+//! detections when NER is unavailable.
+
 use crate::recognizers::Recognizer;
 use crate::types::{Detection, DetectionExplanation, EntityType, NlpArtifacts};
 
+/// Wraps NER spans from `NlpArtifacts` into detections.
 #[derive(Clone, Debug)]
 pub struct NerRecognizer {
     name: String,
@@ -8,6 +15,7 @@ pub struct NerRecognizer {
 }
 
 impl NerRecognizer {
+    /// Creates a new NER recognizer with optional entity remapping.
     pub fn new(name: impl Into<String>, entity_map: Vec<(EntityType, EntityType)>) -> Self {
         Self {
             name: name.into(),

@@ -1,7 +1,22 @@
+//! Candidate resolution and deterministic overlap handling.
+//!
+//! Recognizers may emit overlapping spans (e.g., a credit card number could
+//! also match a generic digit pattern). The decision layer applies thresholds
+//! and resolves overlaps using a deterministic precedence order so results
+//! remain stable across runs and platforms.
+//!
+//! The current precedence is:
+//! - higher score wins
+//! - validator-backed detections win ties
+//! - longer spans win remaining ties
+//! - earlier spans win as a final tie-breaker
+
 use crate::types::{Detection, DetectionExplanation};
 
+/// Configuration for overlap resolution decisions.
 #[derive(Clone, Debug)]
 pub struct DecisionConfig {
+    /// Floating-point tolerance for score comparisons.
     pub epsilon: f32,
 }
 
@@ -11,6 +26,7 @@ impl Default for DecisionConfig {
     }
 }
 
+/// Resolves overlapping detections and applies thresholds.
 pub fn resolve(
     mut candidates: Vec<Detection>,
     thresholds: &dyn Fn(&Detection) -> f32,
@@ -38,10 +54,12 @@ pub fn resolve(
     resolved
 }
 
+/// Returns true if the spans overlap.
 fn overlaps(a: &Detection, b: &Detection) -> bool {
     a.start < b.end && b.start < a.end
 }
 
+/// Chooses which candidate should win an overlap.
 fn prefer_candidate(current: &Detection, challenger: &Detection) -> bool {
     if (current.score - challenger.score).abs() > 0.0001 {
         return challenger.score > current.score;

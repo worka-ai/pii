@@ -1,3 +1,10 @@
+//! Built-in recognizer presets for common PII types.
+//!
+//! This module defines a curated default set of recognizers that provide
+//! broad coverage for identifiers like emails, IPs, payment numbers, and
+//! account-related patterns. These are meant as a safe baseline; you can
+//! remove or replace recognizers for stricter or domain-specific policies.
+
 use crate::recognizers::regex::RegexRecognizer;
 use crate::recognizers::validator::{
     iban_check, imei_check, itin_check, luhn_check, routing_check, ssn_check, tax_id_check,
@@ -7,6 +14,7 @@ use crate::recognizers::Recognizer;
 use crate::types::EntityType;
 use std::sync::Arc;
 
+/// Returns the default set of built-in recognizers.
 pub fn default_recognizers() -> Vec<Box<dyn Recognizer>> {
     let mut recognizers: Vec<Box<dyn Recognizer>> = Vec::new();
 

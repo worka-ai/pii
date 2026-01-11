@@ -1,5 +1,10 @@
 # Worka PII
 
+[![Crates.io](https://img.shields.io/crates/v/pii.svg)](https://crates.io/crates/pii)
+[![Docs](https://docs.rs/pii/badge.svg)](https://docs.rs/pii)
+[![CI](https://github.com/worka-ai/pii/actions/workflows/ci.yml/badge.svg)](https://github.com/worka-ai/pii/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)](https://github.com/worka-ai/pii/blob/main/LICENSE-APACHE)
+
 Worka PII is a Rust library for detecting and anonymizing personally identifiable information (PII).
 It provides deterministic, capability-aware NLP pipelines designed to run on CPU-only environments
 with explicit auditability and controlled degradation when language features are unavailable.
@@ -15,6 +20,13 @@ external adoption.
 - Capability-aware pipeline (tokenization, lemma, POS, NER)
 - Configurable anonymization operators (redact, mask, replace, hash)
 - Optional Candle-based NER via `candle-ner` feature
+
+## Examples
+
+```bash
+cargo run --example redact
+cargo run --example extract
+```
 
 ## Redaction Example
 
@@ -216,6 +228,12 @@ capability reporting, and conformance requirements.
 
 ```bash
 cargo test
+```
+
+## Benchmarks
+
+```bash
+cargo bench
 ```
 
 Candle NER tests are ignored by default and require `--features candle-ner` plus a model:

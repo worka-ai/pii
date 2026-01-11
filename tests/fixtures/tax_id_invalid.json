@@ -1,0 +1,8 @@
+{
+  "name": "tax_id_invalid",
+  "category": "negative",
+  "language": "en",
+  "entities": ["TaxId"],
+  "text": "00-1234567",
+  "expected": []
+}

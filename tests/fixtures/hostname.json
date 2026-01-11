@@ -1,0 +1,10 @@
+{
+  "name": "hostname",
+  "category": "hostname",
+  "language": "en",
+  "entities": ["Hostname"],
+  "text": "node-01.internal",
+  "expected": [
+    {"entity_type": "Hostname", "start": 0, "end": 16, "recognizer": "regex_hostname"}
+  ]
+}

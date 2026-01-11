@@ -1,0 +1,10 @@
+{
+  "name": "overlap_card_phone",
+  "category": "overlap",
+  "language": "en",
+  "entities": ["CreditCard", "Phone"],
+  "text": "Card 4111 1111 1111 1111.",
+  "expected": [
+    {"entity_type": "CreditCard", "start": 5, "end": 24, "recognizer": "validator_credit_card"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "itin_invalid",
+  "category": "negative",
+  "language": "en",
+  "entities": ["Itin"],
+  "text": "912-69-1234",
+  "expected": []
+}

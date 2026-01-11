@@ -1,0 +1,10 @@
+{
+  "name": "itin_valid",
+  "category": "itin",
+  "language": "en",
+  "entities": ["Itin"],
+  "text": "912-70-1234",
+  "expected": [
+    {"entity_type": "Itin", "start": 0, "end": 11, "recognizer": "validator_itin"}
+  ]
+}

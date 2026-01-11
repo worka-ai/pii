@@ -1,0 +1,11 @@
+{
+  "name": "en_basic",
+  "category": "basic",
+  "language": "en",
+  "entities": ["Email", "Phone"],
+  "text": "Contact John Doe at john@example.com or +1 415-555-1212.",
+  "expected": [
+    {"entity_type": "Email", "start": 20, "end": 36, "recognizer": "regex_email"},
+    {"entity_type": "Phone", "start": 40, "end": 55, "recognizer": "regex_phone"}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "domain",
+  "category": "domain",
+  "language": "en",
+  "entities": ["Domain"],
+  "text": "example.co.uk",
+  "expected": [
+    {"entity_type": "Domain", "start": 0, "end": 13, "recognizer": "regex_domain"}
+  ]
+}

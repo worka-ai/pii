@@ -1,0 +1,10 @@
+{
+  "name": "iban_valid",
+  "category": "validator",
+  "language": "en",
+  "entities": ["Iban"],
+  "text": "IBAN: GB82WEST12345698765432",
+  "expected": [
+    {"entity_type": "Iban", "start": 6, "end": 28, "recognizer": "validator_iban"}
+  ]
+}

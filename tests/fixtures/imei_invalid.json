@@ -1,0 +1,8 @@
+{
+  "name": "imei_invalid",
+  "category": "negative",
+  "language": "en",
+  "entities": ["Imei"],
+  "text": "490154203237517",
+  "expected": []
+}

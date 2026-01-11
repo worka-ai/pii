@@ -1,0 +1,10 @@
+{
+  "name": "passport",
+  "category": "passport",
+  "language": "en",
+  "entities": ["Passport"],
+  "text": "Passport 123456789",
+  "expected": [
+    {"entity_type": "Passport", "start": 0, "end": 18, "recognizer": "regex_passport"}
+  ]
+}

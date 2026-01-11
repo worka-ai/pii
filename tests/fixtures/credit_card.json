@@ -1,0 +1,10 @@
+{
+  "name": "credit_card",
+  "category": "validator",
+  "language": "en",
+  "entities": ["CreditCard"],
+  "text": "Cards: 4539 1488 0343 6467 and 4539 1488 0343 6468.",
+  "expected": [
+    {"entity_type": "CreditCard", "start": 7, "end": 26, "recognizer": "validator_credit_card"}
+  ]
+}

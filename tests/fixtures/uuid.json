@@ -1,0 +1,10 @@
+{
+  "name": "uuid",
+  "category": "uuid",
+  "language": "en",
+  "entities": ["Uuid"],
+  "text": "550e8400-e29b-41d4-a716-446655440000",
+  "expected": [
+    {"entity_type": "Uuid", "start": 0, "end": 36, "recognizer": "regex_uuid"}
+  ]
+}

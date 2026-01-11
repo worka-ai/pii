@@ -1,0 +1,8 @@
+{
+  "name": "iban_invalid",
+  "category": "negative",
+  "language": "en",
+  "entities": ["Iban"],
+  "text": "IBAN: GB82WEST12345698765433",
+  "expected": []
+}

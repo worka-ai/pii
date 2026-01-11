@@ -1,0 +1,8 @@
+{
+  "name": "ssn_invalid",
+  "category": "negative",
+  "language": "en",
+  "entities": ["Ssn"],
+  "text": "000-12-3456",
+  "expected": []
+}

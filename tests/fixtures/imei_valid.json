@@ -1,0 +1,10 @@
+{
+  "name": "imei_valid",
+  "category": "imei",
+  "language": "en",
+  "entities": ["Imei"],
+  "text": "490154203237518",
+  "expected": [
+    {"entity_type": "Imei", "start": 0, "end": 15, "recognizer": "validator_imei"}
+  ]
+}

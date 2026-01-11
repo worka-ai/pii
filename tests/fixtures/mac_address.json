@@ -1,0 +1,10 @@
+{
+  "name": "mac_address",
+  "category": "mac",
+  "language": "en",
+  "entities": ["MacAddress"],
+  "text": "00:1A:2B:3C:4D:5E",
+  "expected": [
+    {"entity_type": "MacAddress", "start": 0, "end": 17, "recognizer": "regex_mac_address"}
+  ]
+}

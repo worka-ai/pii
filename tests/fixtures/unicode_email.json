@@ -1,0 +1,10 @@
+{
+  "name": "unicode_email",
+  "category": "unicode",
+  "language": "en",
+  "entities": ["Email"],
+  "text": "Café email: user@example.com.",
+  "expected": [
+    {"entity_type": "Email", "start": 13, "end": 29, "recognizer": "regex_email"}
+  ]
+}

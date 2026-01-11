@@ -1,0 +1,10 @@
+{
+  "name": "url",
+  "category": "url",
+  "language": "en",
+  "entities": ["Url"],
+  "text": "https://example.com/path",
+  "expected": [
+    {"entity_type": "Url", "start": 0, "end": 24, "recognizer": "regex_url"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "routing_invalid",
+  "category": "negative",
+  "language": "en",
+  "entities": ["RoutingNumber"],
+  "text": "021000022",
+  "expected": []
+}

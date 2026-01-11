@@ -1,0 +1,9 @@
+{
+  "name": "phone_punct",
+  "category": "phone",
+  "language": "en",
+  "text": "Call 1 (212) 555-0909 now.",
+  "expected": [
+    {"entity_type": "Phone", "start": 5, "end": 21, "recognizer": "regex_phone"}
+  ]
+}

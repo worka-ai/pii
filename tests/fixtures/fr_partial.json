@@ -1,0 +1,10 @@
+{
+  "name": "fr_partial",
+  "category": "partial",
+  "language": "fr",
+  "entities": ["Email"],
+  "text": "Contactez: test@example.fr",
+  "expected": [
+    {"entity_type": "Email", "start": 11, "end": 26, "recognizer": "regex_email"}
+  ]
+}

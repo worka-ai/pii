@@ -1,0 +1,10 @@
+{
+  "name": "crypto_btc",
+  "category": "crypto",
+  "language": "en",
+  "entities": ["CryptoAddress"],
+  "text": "1BoatSLRHtKNngkdXEeobR76b53LETtpyT",
+  "expected": [
+    {"entity_type": "CryptoAddress", "start": 0, "end": 34, "recognizer": "regex_crypto_address"}
+  ]
+}

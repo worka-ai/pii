@@ -1,0 +1,10 @@
+{
+  "name": "policy_email_only",
+  "category": "policy",
+  "language": "en",
+  "entities": ["Email"],
+  "text": "Email me at jane.doe+test@example.com or call +1 212-555-0909.",
+  "expected": [
+    {"entity_type": "Email", "start": 12, "end": 37, "recognizer": "regex_email"}
+  ]
+}

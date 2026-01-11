@@ -1,0 +1,10 @@
+{
+  "name": "tax_id_valid",
+  "category": "tax_id",
+  "language": "en",
+  "entities": ["TaxId"],
+  "text": "12-3456789",
+  "expected": [
+    {"entity_type": "TaxId", "start": 0, "end": 10, "recognizer": "validator_tax_id"}
+  ]
+}

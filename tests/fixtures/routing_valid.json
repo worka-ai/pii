@@ -1,0 +1,10 @@
+{
+  "name": "routing_valid",
+  "category": "routing",
+  "language": "en",
+  "entities": ["RoutingNumber"],
+  "text": "021000021",
+  "expected": [
+    {"entity_type": "RoutingNumber", "start": 0, "end": 9, "recognizer": "validator_routing_number"}
+  ]
+}

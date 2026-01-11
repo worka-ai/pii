@@ -1,0 +1,11 @@
+{
+  "name": "de_basic",
+  "category": "basic",
+  "language": "de",
+  "entities": ["Email", "Phone"],
+  "text": "Schreiben Sie an max@example.de oder rufen Sie +49 30 1234567 an.",
+  "expected": [
+    {"entity_type": "Email", "start": 17, "end": 31, "recognizer": "regex_email"},
+    {"entity_type": "Phone", "start": 47, "end": 61, "recognizer": "regex_phone"}
+  ]
+}

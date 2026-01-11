@@ -1,0 +1,10 @@
+{
+  "name": "driver_license",
+  "category": "driver_license",
+  "language": "en",
+  "entities": ["DriverLicense"],
+  "text": "Driver license D1234567",
+  "expected": [
+    {"entity_type": "DriverLicense", "start": 0, "end": 23, "recognizer": "regex_driver_license"}
+  ]
+}

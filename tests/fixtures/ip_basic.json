@@ -1,0 +1,9 @@
+{
+  "name": "ip_basic",
+  "category": "ip",
+  "language": "en",
+  "text": "Server 192.168.0.1 responded.",
+  "expected": [
+    {"entity_type": "IpAddress", "start": 7, "end": 18, "recognizer": "regex_ip"}
+  ]
+}

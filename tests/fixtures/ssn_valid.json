@@ -1,0 +1,10 @@
+{
+  "name": "ssn_valid",
+  "category": "ssn",
+  "language": "en",
+  "entities": ["Ssn"],
+  "text": "123-45-6789",
+  "expected": [
+    {"entity_type": "Ssn", "start": 0, "end": 11, "recognizer": "validator_ssn"}
+  ]
+}

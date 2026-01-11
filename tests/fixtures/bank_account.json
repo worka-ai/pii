@@ -1,0 +1,10 @@
+{
+  "name": "bank_account",
+  "category": "bank_account",
+  "language": "en",
+  "entities": ["BankAccount"],
+  "text": "Account 1234567890",
+  "expected": [
+    {"entity_type": "BankAccount", "start": 0, "end": 18, "recognizer": "regex_bank_account"}
+  ]
+}

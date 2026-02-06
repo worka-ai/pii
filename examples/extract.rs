@@ -1,7 +1,7 @@
 use pii::nlp::SimpleNlpEngine;
 use pii::presets::default_recognizers;
-use pii::{Analyzer, PolicyConfig};
 use pii::types::Language;
+use pii::{Analyzer, PolicyConfig};
 
 fn main() {
     let analyzer = Analyzer::new(

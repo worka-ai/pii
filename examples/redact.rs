@@ -1,8 +1,8 @@
 use pii::anonymize::{AnonymizeConfig, Anonymizer, Operator};
 use pii::nlp::SimpleNlpEngine;
 use pii::presets::default_recognizers;
-use pii::{Analyzer, PolicyConfig};
 use pii::types::Language;
+use pii::{Analyzer, PolicyConfig};
 use std::collections::HashMap;
 
 fn main() {
@@ -18,8 +18,19 @@ fn main() {
 
     let mut config = AnonymizeConfig::default();
     let mut per_entity = HashMap::new();
-    per_entity.insert("Email".to_string(), Operator::Replace { with: "<EMAIL>".into() });
-    per_entity.insert("Phone".to_string(), Operator::Mask { ch: '*', from_end: 4 });
+    per_entity.insert(
+        "Email".to_string(),
+        Operator::Replace {
+            with: "<EMAIL>".into(),
+        },
+    );
+    per_entity.insert(
+        "Phone".to_string(),
+        Operator::Mask {
+            ch: '*',
+            from_end: 4,
+        },
+    );
     config.per_entity = per_entity;
 
     let redacted = Anonymizer::anonymize(text, &result.entities, &config).unwrap();

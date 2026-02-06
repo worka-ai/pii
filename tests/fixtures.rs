@@ -3,8 +3,8 @@ use pii::config::PolicyConfig;
 use pii::context::{ContextEnhancer, LemmaContextEnhancer};
 use pii::nlp::SimpleNlpEngine;
 use pii::presets::default_recognizers;
-use pii::recognizers::ner::NerRecognizer;
 use pii::recognizers::Recognizer;
+use pii::recognizers::ner::NerRecognizer;
 use pii::types::{Detection, EntityType, Language, Token};
 use pii::{Capabilities, NlpArtifacts};
 use proptest::prelude::*;
@@ -68,7 +68,10 @@ fn test_fixtures() {
         if result.entities.len() != fixture.expected.len() {
             failures.push(format!(
                 "fixture {} expected {} detections, got {}",
-                fixture.name.clone().unwrap_or_else(|| "unnamed".to_string()),
+                fixture
+                    .name
+                    .clone()
+                    .unwrap_or_else(|| "unnamed".to_string()),
                 fixture.expected.len(),
                 result.entities.len()
             ));
@@ -86,7 +89,10 @@ fn test_fixtures() {
             if found.is_none() {
                 failures.push(format!(
                     "fixture {} expected {:?} not found in {:?}",
-                    fixture.name.clone().unwrap_or_else(|| "unnamed".to_string()),
+                    fixture
+                        .name
+                        .clone()
+                        .unwrap_or_else(|| "unnamed".to_string()),
                     expected,
                     result.entities
                 ));
@@ -231,10 +237,7 @@ fn test_ner_disabled_disables_ner_recognizer() {
         ner: Vec::new(),
         capabilities: Capabilities::basic(),
     };
-    let recognizer = NerRecognizer::new(
-        "ner",
-        vec![(EntityType::Person, EntityType::Person)],
-    );
+    let recognizer = NerRecognizer::new("ner", vec![(EntityType::Person, EntityType::Person)]);
 
     let detections = recognizer.analyze("John", &artifacts);
     assert!(detections.is_empty());

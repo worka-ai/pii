@@ -32,11 +32,7 @@ pub fn resolve(
     thresholds: &dyn Fn(&Detection) -> f32,
 ) -> Vec<Detection> {
     candidates.retain(|det| det.score >= thresholds(det));
-    candidates.sort_by(|a, b| {
-        a.start
-            .cmp(&b.start)
-            .then_with(|| a.end.cmp(&b.end))
-    });
+    candidates.sort_by(|a, b| a.start.cmp(&b.start).then_with(|| a.end.cmp(&b.end)));
 
     let mut resolved = Vec::new();
     for candidate in candidates {
@@ -44,7 +40,7 @@ pub fn resolve(
             if overlaps(last, &candidate) {
                 if prefer_candidate(last, &candidate) {
                     *last = candidate;
-                } 
+                }
                 continue;
             }
         }
@@ -66,7 +62,10 @@ fn prefer_candidate(current: &Detection, challenger: &Detection) -> bool {
     }
 
     let current_validator = matches!(current.explanation, DetectionExplanation::Validator { .. });
-    let challenger_validator = matches!(challenger.explanation, DetectionExplanation::Validator { .. });
+    let challenger_validator = matches!(
+        challenger.explanation,
+        DetectionExplanation::Validator { .. }
+    );
     if current_validator != challenger_validator {
         return challenger_validator;
     }

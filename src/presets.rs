@@ -5,12 +5,12 @@
 //! account-related patterns. These are meant as a safe baseline; you can
 //! remove or replace recognizers for stricter or domain-specific policies.
 
+use crate::recognizers::Recognizer;
 use crate::recognizers::regex::RegexRecognizer;
 use crate::recognizers::validator::{
-    iban_check, imei_check, itin_check, luhn_check, routing_check, ssn_check, tax_id_check,
-    ValidatorRecognizer,
+    ValidatorRecognizer, iban_check, imei_check, itin_check, luhn_check, routing_check, ssn_check,
+    tax_id_check,
 };
-use crate::recognizers::Recognizer;
 use crate::types::EntityType;
 use std::sync::Arc;
 

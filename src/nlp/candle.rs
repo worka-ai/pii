@@ -31,7 +31,11 @@ impl CandleNerEngine {
     /// Creates a new Candle-backed NER engine (CPU by default).
     pub fn new(base: Box<dyn NlpEngine>, model: Box<dyn CandleNerModel>) -> PiiResult<Self> {
         let device = Device::Cpu;
-        Ok(Self { base, model, device })
+        Ok(Self {
+            base,
+            model,
+            device,
+        })
     }
 }
 

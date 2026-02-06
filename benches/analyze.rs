@@ -1,8 +1,8 @@
-use criterion::{criterion_group, criterion_main, Criterion};
+use criterion::{Criterion, criterion_group, criterion_main};
 use pii::nlp::SimpleNlpEngine;
 use pii::presets::default_recognizers;
-use pii::{Analyzer, PolicyConfig};
 use pii::types::Language;
+use pii::{Analyzer, PolicyConfig};
 
 fn bench_analyze(c: &mut Criterion) {
     let analyzer = Analyzer::new(

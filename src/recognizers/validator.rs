@@ -135,11 +135,7 @@ pub fn routing_check(value: &str) -> bool {
         return false;
     }
     let weights = [3u32, 7u32, 1u32, 3u32, 7u32, 1u32, 3u32, 7u32, 1u32];
-    let sum: u32 = digits
-        .iter()
-        .zip(weights.iter())
-        .map(|(d, w)| d * w)
-        .sum();
+    let sum: u32 = digits.iter().zip(weights.iter()).map(|(d, w)| d * w).sum();
     sum % 10 == 0
 }
 

@@ -37,7 +37,7 @@ pub use presets::default_recognizers;
 pub use profile::{ContextTerms, LanguageProfile, LanguageRegistry};
 pub use types::{
     AnalyzeResult, AnonymizeResult, AnonymizedItem, Detection, DetectionExplanation, EntityType,
-    Language, NerSpan, NlpArtifacts, Token, LANGUAGE_DE, LANGUAGE_EN, LANGUAGE_ES,
+    LANGUAGE_DE, LANGUAGE_EN, LANGUAGE_ES, Language, NerSpan, NlpArtifacts, Token,
 };
 
 /// Relative path to the RFC specification document.

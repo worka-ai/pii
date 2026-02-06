@@ -1,10 +1,12 @@
 #![cfg(feature = "candle-ner")]
 
 use candle::{Device, Tensor};
-use candle_nn::ops::softmax;
 use candle_nn::VarBuilder;
-use candle_transformers::models::debertav2::{Config as DebertaV2Config, DebertaV2NERModel, Id2Label};
-use hf_hub::{api::sync::Api, Repo, RepoType};
+use candle_nn::ops::softmax;
+use candle_transformers::models::debertav2::{
+    Config as DebertaV2Config, DebertaV2NERModel, Id2Label,
+};
+use hf_hub::{Repo, RepoType, api::sync::Api};
 use pii::error::{PiiError, PiiResult};
 use pii::nlp::candle::{CandleNerEngine, CandleNerModel};
 use pii::nlp::{NlpEngine, SimpleNlpEngine};
@@ -216,7 +218,8 @@ impl ModelSource {
     }
 
     fn resolve_files(&self) -> PiiResult<(String, PathBuf, PathBuf, PathBuf)> {
-        let revision = std::env::var("PII_CANDLE_MODEL_REVISION").unwrap_or_else(|_| "main".to_string());
+        let revision =
+            std::env::var("PII_CANDLE_MODEL_REVISION").unwrap_or_else(|_| "main".to_string());
         match self {
             ModelSource::Local(path) => {
                 let config = path.join("config.json");
@@ -236,11 +239,15 @@ impl ModelSource {
                 let repo = Repo::with_revision(model_id.clone(), RepoType::Model, revision);
                 let api = Api::new().map_err(|err| PiiError::NlpEngine(err.to_string()))?;
                 let api = api.repo(repo);
-                let config = api.get("config.json").map_err(|err| PiiError::NlpEngine(err.to_string()))?;
-                let tokenizer =
-                    api.get("tokenizer.json").map_err(|err| PiiError::NlpEngine(err.to_string()))?;
-                let weights =
-                    api.get("model.safetensors").map_err(|err| PiiError::NlpEngine(err.to_string()))?;
+                let config = api
+                    .get("config.json")
+                    .map_err(|err| PiiError::NlpEngine(err.to_string()))?;
+                let tokenizer = api
+                    .get("tokenizer.json")
+                    .map_err(|err| PiiError::NlpEngine(err.to_string()))?;
+                let weights = api
+                    .get("model.safetensors")
+                    .map_err(|err| PiiError::NlpEngine(err.to_string()))?;
                 Ok((model_id.clone(), config, tokenizer, weights))
             }
         }

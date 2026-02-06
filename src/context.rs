@@ -40,7 +40,8 @@ impl ContextEnhancer for LemmaContextEnhancer {
                 Some(terms) => terms,
                 None => continue,
             };
-            let matched = find_context_terms(artifacts, detection.start, detection.end, terms, use_lemma);
+            let matched =
+                find_context_terms(artifacts, detection.start, detection.end, terms, use_lemma);
             if matched.is_empty() {
                 continue;
             }

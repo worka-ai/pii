@@ -3,9 +3,11 @@ use pii::decision::resolve;
 use pii::nlp::{NlpEngine, SimpleNlpEngine};
 use pii::presets::default_recognizers;
 use pii::recognizers::dictionary::DictionaryRecognizer;
-use pii::recognizers::validator::{imei_check, itin_check, luhn_check, routing_check, ssn_check, tax_id_check};
-use pii::{Analyzer, PolicyConfig};
+use pii::recognizers::validator::{
+    imei_check, itin_check, luhn_check, routing_check, ssn_check, tax_id_check,
+};
 use pii::types::{Detection, DetectionExplanation, EntityType, Language};
+use pii::{Analyzer, PolicyConfig};
 use std::collections::HashMap;
 
 #[test]
@@ -125,7 +127,10 @@ fn test_anonymizer_mask() {
     let mut per_entity = HashMap::new();
     per_entity.insert(
         EntityType::Phone.as_str(),
-        Operator::Mask { ch: '*', from_end: 4 },
+        Operator::Mask {
+            ch: '*',
+            from_end: 4,
+        },
     );
     config.per_entity = per_entity;
 
@@ -145,10 +150,12 @@ fn test_policy_filters_entities() {
     );
     let text = "Email me at jane@example.com or call +1 212-555-0909.";
     let result = analyzer.analyze(text, &Language::from("en")).unwrap();
-    assert!(result
-        .entities
-        .iter()
-        .all(|det| det.entity_type == EntityType::Email));
+    assert!(
+        result
+            .entities
+            .iter()
+            .all(|det| det.entity_type == EntityType::Email)
+    );
 }
 
 #[test]
@@ -170,6 +177,12 @@ fn test_dictionary_recognizer_detects_terms() {
     let text = "Alice and Bob met.";
     let result = analyzer.analyze(text, &Language::from("en")).unwrap();
     assert_eq!(result.entities.len(), 2);
-    assert_eq!(&text[result.entities[0].start..result.entities[0].end], "Alice");
-    assert_eq!(&text[result.entities[1].start..result.entities[1].end], "Bob");
+    assert_eq!(
+        &text[result.entities[0].start..result.entities[0].end],
+        "Alice"
+    );
+    assert_eq!(
+        &text[result.entities[1].start..result.entities[1].end],
+        "Bob"
+    );
 }

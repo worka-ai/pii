@@ -87,7 +87,10 @@ impl Anonymizer {
         }
 
         items.sort_by(|a, b| a.entity.start.cmp(&b.entity.start));
-        Ok(AnonymizeResult { text: output, items })
+        Ok(AnonymizeResult {
+            text: output,
+            items,
+        })
     }
 }
 
